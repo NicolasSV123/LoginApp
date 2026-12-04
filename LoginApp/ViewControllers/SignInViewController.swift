@@ -17,14 +17,6 @@ class SignInViewController: UIViewController {
     /*
     @IBOutlet var keyboardConstraint: NSLayoutConstraint!
 
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view.
-        
-        keyboardConstraint.isActive = false
-        registerForKeyboardNotifications()
-    }
     
     override func keyboardWillShow(_ notification: Notification) {
             keyboardConstraint.isActive = true
@@ -39,6 +31,15 @@ class SignInViewController: UIViewController {
         }
     */
     
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        
+        if Auth.auth().currentUser != nil{
+            navigateToHome()
+        }
+    }
+    
     @IBAction func signIn(_ sender: Any) {
         let username = usernameTextField.text ?? ""
         let password = passwordTextField.text ?? ""
@@ -52,7 +53,7 @@ class SignInViewController: UIViewController {
             
             // Navegar a la Home
             print("User signed in succesfully")
-            performSegue(withIdentifier: "NavigateToHome", sender: nil)
+            navigateToHome()
         }
     }
     
@@ -94,8 +95,12 @@ class SignInViewController: UIViewController {
             }
             // Navegar a la Home
             print("User signed in succesfully")
-            performSegue(withIdentifier: "NavigateToHome", sender: nil)
+            navigateToHome()
         }
+    }
+    
+    func navigateToHome(){
+        performSegue(withIdentifier: "NavigateToHome", sender: nil)
     }
 }
 
