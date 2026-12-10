@@ -157,18 +157,66 @@
         <!--Home-->
         <scene sceneID="QHx-Ta-evm">
             <objects>
-                <viewController id="O6y-Ro-G8f" sceneMemberID="viewController">
+                <viewController id="O6y-Ro-G8f" customClass="TaskListViewController" customModule="LoginApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="iiB-Tn-sb5">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fS1-n4-4VH">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Task Cell" id="1yL-Vp-CFA" customClass="TaskViewCell" customModule="LoginApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="51"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="1yL-Vp-CFA" id="dHk-nf-SgB">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="51"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1Qb-TS-2Kh">
+                                                    <rect key="frame" x="61" y="15" width="316" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="6hd-5k-vN8">
+                                                    <rect key="frame" x="16" y="10" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                </imageView>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="checkImageView" destination="6hd-5k-vN8" id="6uv-p1-9gx"/>
+                                            <outlet property="titleLabe" destination="1Qb-TS-2Kh" id="0pw-F3-7Wc"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="ggu-ZL-Pwt"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="fS1-n4-4VH" firstAttribute="leading" secondItem="ggu-ZL-Pwt" secondAttribute="leading" id="0Ze-I9-Tfi"/>
+                            <constraint firstItem="fS1-n4-4VH" firstAttribute="trailing" secondItem="ggu-ZL-Pwt" secondAttribute="trailing" id="7wz-DV-BrD"/>
+                            <constraint firstItem="fS1-n4-4VH" firstAttribute="top" secondItem="iiB-Tn-sb5" secondAttribute="top" id="NxG-Bw-rOW"/>
+                            <constraint firstAttribute="bottom" secondItem="fS1-n4-4VH" secondAttribute="bottom" id="dSY-co-MR7"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Home" id="a7h-VG-7a4"/>
+                    <navigationItem key="navigationItem" title="Home" id="a7h-VG-7a4">
+                        <barButtonItem key="rightBarButtonItem" title="Item" image="plus" catalog="system" id="dtG-aa-un6">
+                            <connections>
+                                <action selector="addTaskMenuClicked:" destination="O6y-Ro-G8f" id="RV0-iO-1DW"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="tableView" destination="fS1-n4-4VH" id="Co3-Sh-kYA"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Fat-Yr-cwV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="127" y="2351"/>
+            <point key="canvasLocation" x="159.54198473282443" y="2417.605633802817"/>
         </scene>
         <!--Add-->
         <scene sceneID="24Q-Ux-Ot3">
@@ -184,7 +232,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="UW0-zp-ioq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1027" y="2351"/>
+            <point key="canvasLocation" x="1027" y="2418"/>
         </scene>
         <!--Settings-->
         <scene sceneID="3LK-Xd-iG8">
@@ -212,7 +260,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9JR-1U-XD5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1876" y="2351"/>
+            <point key="canvasLocation" x="1876" y="2418"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="UAX-Dc-Qkh">
@@ -415,7 +463,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Bjf-PF-OKe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="129" y="1651"/>
+            <point key="canvasLocation" x="160" y="1658"/>
         </scene>
         <!--Add-->
         <scene sceneID="o2F-GT-yDS">
@@ -457,9 +505,11 @@
         </scene>
     </scenes>
     <resources>
+        <image name="circle" catalog="system" width="128" height="128"/>
         <image name="firebase_28dp.png" width="56" height="56"/>
         <image name="gearshape" catalog="system" width="128" height="128"/>
         <image name="house" catalog="system" width="128" height="108"/>
+        <image name="plus" catalog="system" width="128" height="118"/>
         <image name="plus.app" catalog="system" width="128" height="119"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
