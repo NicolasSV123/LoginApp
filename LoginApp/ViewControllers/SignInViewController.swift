@@ -14,6 +14,8 @@ class SignInViewController: UIViewController {
     
     @IBOutlet weak var usernameTextField: UITextField!
     @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var errorLabel: UILabel!
+    
     /*
     @IBOutlet var keyboardConstraint: NSLayoutConstraint!
 
