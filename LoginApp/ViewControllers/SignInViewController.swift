@@ -122,43 +122,41 @@ class SignInViewController: UIViewController {
         }
 
         DispatchQueue.main.async {
-            self.hideError()
-            print("User signed in succesfully")
-            self.navigateToHome()
+                self.hideError()
+                    print("User signed in succesfully")
+                self.navigateToHome()
+            }
         }
     }
-}
 
-private func showError(_ message: String) {
-    errorLabel.text = message
-    errorLabel.isHidden = false
-}
-
-private func hideError() {
-    errorLabel.text = nil
-    errorLabel.isHidden = true
-}
-
-private func friendlyErrorMessage(for error: NSError) -> String {
-    switch AuthErrorCode(rawValue: error.code) {
-    case .userNotFound:
-        return "No account found with this email address."
-    case .wrongPassword, .invalidCredential:
-        return "Incorrect email or password."
-    case .invalidEmail:
-        return "Please enter a valid email address."
-    case .userDisabled:
-        return "This account has been disabled."
-    case .tooManyRequests:
-        return "Too many failed attempts. Please try again later."
-    case .networkError:
-        return "Network error. Please check your internet connection."
-    default:
-        return error.localizedDescription
+    private func showError(_ message: String) {
+        errorLabel.text = message
+        errorLabel.isHidden = false
     }
-}
 
-func navigateToHome() {
-    performSegue(withIdentifier: "NavigateToHome", sender: nil)
-}
+    private func hideError() {
+        errorLabel.text = nil
+        errorLabel.isHidden = true
+    }
+
+    private func friendlyErrorMessage(for error: NSError) -> String {
+        switch AuthErrorCode(rawValue: error.code) {
+            case .userNotFound, .wrongPassword, .invalidCredential:
+                return "Incorrect email or password."
+            case .invalidEmail:
+                return "Please enter a valid email address."
+            case .userDisabled:
+                return "This account has been disabled."
+            case .tooManyRequests:
+                return "Too many failed attempts. Please try again later."
+            case .networkError:
+                return "Network error. Please check your internet connection."
+            default:
+            return error.localizedDescription
+        }
+    }
+
+    func navigateToHome() {
+        performSegue(withIdentifier: "NavigateToHome", sender: nil)
+    }
 }
